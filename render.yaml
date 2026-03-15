@@ -1,0 +1,20 @@
+databases:
+  - name: grithub-db
+    plan: free
+    databaseName: grithub
+    user: grithub
+
+services:
+  - type: web
+    name: grithub
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build && npm run db:push
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: grithub-db
+          property: connectionString
+      - key: NODE_ENV
+        value: production
